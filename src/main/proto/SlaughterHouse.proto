@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+option java_multiple_files = true;
+
+import "google/protobuf/timestamp.proto";
+
+package slaughterhouse;
+service SlaughterHouse
+{
+  rpc GetAnimalsByProduct(ProductRequest) returns (AnimalListResponse);
+  rpc GetProductsByAnimal(AnimalRequest) returns (ProductListResponse);
+  rpc GetAnimals(AnimalsRequest) returns (AnimalsResponse);
+}
+
+message AnimalsRequest {
+
+}
+
+message AnimalsResponse {
+  repeated Animal animals = 1;
+}
+
+message ProductRequest {
+  int32 product_id = 1;
+}
+
+message AnimalRequest {
+  int32 animal_id = 1;
+}
+
+message AnimalListResponse {
+  repeated int32 animal_id = 1;
+}
+
+message ProductListResponse {
+  repeated int32 product_id = 1;
+}
+
+message Animal
+{
+  int32 animal_id = 1;
+  google.protobuf.Timestamp arrival_date =2;
+  int32 weight = 3;
+  string type = 4;
+  string farm = 5;
+}
+
